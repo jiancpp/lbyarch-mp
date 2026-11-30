@@ -17,7 +17,8 @@ double get_time_ms(LARGE_INTEGER start, LARGE_INTEGER end, LARGE_INTEGER freq) {
 	return (double)(end.QuadPart - start.QuadPart) * 1000.0 / (double)freq.QuadPart;
 }
 
-int main() {
+int main(void) {
+	SetConsoleOutputCP(CP_UTF8);
 
 	// Test cases: exponent sizes
 	int exponents[] = { 20, 24, 28 };
@@ -31,13 +32,9 @@ int main() {
 
 	for (int s = 0; s < num_sizes; s++) {
 		// Get vector size and required size in memory for malloc
-		int exp = exponents[s];
+		int exp = exponents[s];	
 		int n = 1 << exp;
 		size_t bytes = (size_t)n * sizeof(float);
-
-		printf("==================================================\n");
-		printf("Vector Size: n = 2^%d (%d elements, %.2f MB per vector)\n\n",
-			exp, n, bytes / (1024.0 * 1024.0));
 
 		float* A = (float*)malloc(bytes);
 		float* B = (float*)malloc(bytes);
@@ -78,19 +75,47 @@ int main() {
 		double avg_time_c = total_time_c / runs;
 		double avg_time_asm = total_time_asm / runs;
 
-		printf("[C Version]      sdot = %.6f | Avg Time: %.6f ms\n", sdot_res_c, avg_time_c);
-		printf("[x86-64 Version] sdot = %.6f | Avg Time: %.6f ms\n", sdot_res_asm, avg_time_asm);
-
-
 		float diff = fabsf(sdot_res_c - sdot_res_asm);
 		float rel_err = (fabsf(sdot_res_c) > 0.0f) ? (diff / fabsf(sdot_res_c)) : diff;
 
+
+		char header[128], col1[32], col2[32], col3[32], status_msg[128];
+
+		snprintf(header, sizeof(header), "Vector Size: n = 2^%d (%d elements, %.2f MB per vector)",
+			exp, n, bytes / (1024.0 * 1024.0));
+
+		printf("┌───────────────────────────────────────────────────────────────────────────────────────────┐\n");
+		printf("│ %-89s │\n", header);
+		printf("├──────────────────┬─────────────────────────────────┬──────────────────────────────────────┤\n");
+		printf("│ %-16s │ %-31s │ %-36s │\n", "Kernel", "Dot Product (sdot)", "Avg Execution Time (ms)");
+		printf("├──────────────────┼─────────────────────────────────┼──────────────────────────────────────┤\n");
+
+
+		// Results of C Kernel
+		snprintf(col1, sizeof(col1), "C Version");
+		snprintf(col2, sizeof(col2), "%.6f", sdot_res_c);
+		snprintf(col3, sizeof(col3), "%.6f ms", avg_time_c);
+		printf("│ %-16s │ %-31s │ %-36s │\n", col1, col2, col3);
+
+
+		// Results of x86-64 Assembly Kernel
+		snprintf(col1, sizeof(col1), "x86-64 Version");
+		snprintf(col2, sizeof(col2), "%.6f", sdot_res_asm);
+		snprintf(col3, sizeof(col3), "%.6f ms", avg_time_asm);
+		printf("│ %-16s │ %-31s │ %-36s │\n", col1, col2, col3);
+		printf("├──────────────────┴─────────────────────────────────┴──────────────────────────────────────┤\n");
+
+		
 		if (rel_err < 1e-4f) {
-			printf("Correctness Check: PASSED (x86-64 kernel output is correct; diff = %.6f)\n\n", diff);
+			snprintf(status_msg, sizeof(status_msg), "(x86-64 kernel output is correct; diff = %.6f)", diff);
+			printf("│ Correctness Check: \033[92mPASSED\033[0m %-63s │\n", status_msg);
 		}
 		else {
-			printf("Correctness Check: MISMATCH (diff = %.6f)\n\n", diff);
+			snprintf(status_msg, sizeof(status_msg), "(diff = %.6f)", diff);
+			printf("│ Correctness Check: \033[91mMISMATCH\033[0m %-61s │\n", status_msg);
 		}
+
+		printf("└───────────────────────────────────────────────────────────────────────────────────────────┘\n\n");
 
 		free(A);
 		free(B);
