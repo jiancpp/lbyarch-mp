@@ -8,3 +8,5 @@
 !sdot_asm.asm
 !results.txt
 !demo_run.mp4
+!results/
+!results/*
