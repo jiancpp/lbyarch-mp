@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Whitelist required files
+!.gitignore
+!README.md
+!sdot.c
+!sdot_asm.asm
