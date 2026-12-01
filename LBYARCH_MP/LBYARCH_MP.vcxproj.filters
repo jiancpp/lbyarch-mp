@@ -25,12 +25,11 @@
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <None Include="README.md" />
-    <None Include=".gitignore" />
+    <None Include="..\README.md" />
+    <None Include="..\.gitignore" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="results.txt" />
-    <Text Include="results\results_debug.txt" />
-    <Text Include="results\results_release.txt" />
+    <Text Include="..\results\results_debug.txt" />
+    <Text Include="..\results\results_release.txt" />
   </ItemGroup>
 </Project>

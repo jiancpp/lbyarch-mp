@@ -142,8 +142,8 @@
     <ClCompile Include="sdot.c" />
   </ItemGroup>
   <ItemGroup>
-    <None Include=".gitignore" />
-    <None Include="README.md" />
+    <None Include="..\.gitignore" />
+    <None Include="..\README.md" />
     <CustomBuild Include="sdot_asm.asm">
       <FileType>Document</FileType>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Program Files (x86)\SASM\NASM\nasm.exe" -f win64 "%(FullPath)" -o "$(IntDir)%(Filename).obj"</Command>
@@ -153,9 +153,8 @@
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="results.txt" />
-    <Text Include="results\results_debug.txt" />
-    <Text Include="results\results_release.txt" />
+    <Text Include="..\results\results_debug.txt" />
+    <Text Include="..\results\results_release.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

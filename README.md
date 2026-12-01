@@ -13,9 +13,9 @@ This project implements and benchmarks a single-precision floating-point dot pro
 
 $$\text{sdot} = \sum_{i=0}^{n-1} A[i] \cdot B[i]$$
 
-- **C Kernel (`sdot_c` in [`sdot.c`](sdot.c)):** Computes the dot product sequentially using single-precision `float` arithmetic.
-- **x86-64 Assembly Kernel (`sdot_asm` in [`sdot_asm.asm`](sdot_asm.asm)):** Written in NASM syntax following the Microsoft x64 ABI (`ecx = n`, `rdx = A`, `r8 = B`, `r9 = &sdot`). Uses scalar SSE floating-point instructions (`xorps`, `movss`, `mulss`, `addss`) with `xmm0` as the running accumulator and `xmm1` as the element-wise product register, writing the final result to `[r9]`.
-- **Benchmarking & Verification Harness ([`sdot.c`](sdot.c)):**
+- **C Kernel (`sdot_c` in [`LBYARCH_MP/sdot.c`](LBYARCH_MP/sdot.c)):** Computes the dot product sequentially using single-precision `float` arithmetic.
+- **x86-64 Assembly Kernel (`sdot_asm` in [`LBYARCH_MP/sdot_asm.asm`](LBYARCH_MP/sdot_asm.asm)):** Written in NASM syntax following the Microsoft x64 ABI (`ecx = n`, `rdx = A`, `r8 = B`, `r9 = &sdot`). Uses scalar SSE floating-point instructions (`xorps`, `movss`, `mulss`, `addss`) with `xmm0` as the running accumulator and `xmm1` as the element-wise product register, writing the final result to `[r9]`.
+- **Benchmarking & Verification Harness ([`LBYARCH_MP/sdot.c`](LBYARCH_MP/sdot.c)):**
   - Initializes vectors `A` and `B` with reproducible pseudo-random floats in `[-1.0, 1.0]` (`srand(43)`).
   - Measures execution time using Windows high-resolution timers (`QueryPerformanceCounter` / `QueryPerformanceFrequency`), averaged over **20 runs** per kernel and vector size.
   - Tests vector sizes **`n = 2^20`** (4.00 MB/vector), **`n = 2^24`** (64.00 MB/vector), and **`n = 2^28`** (1,024.00 MB/vector). The largest test size was reduced from `2^30` to `2^28` due to system RAM constraints (`2^30` requires 4 GB per vector, or 8 GB total).
@@ -109,23 +109,22 @@ Each program run executes and displays both the **C Version** and **x86-64 Versi
 
 ## How to Build & Run
 
-> **Repository Note:** Only the C and NASM x86-64 source files ([`sdot.c`](sdot.c) and [`sdot_asm.asm`](sdot_asm.asm)), benchmark logs, and demo recording are tracked in this repository (Visual Studio `.sln` / `.vcxproj` files are excluded via `.gitignore`).
-
 ### Prerequisites (Windows x64)
 - **Visual Studio** (Desktop development with C++ / MSVC x64 toolset)
-- **NASM** (Netwide Assembler) available in `PATH`
+- **NASM** (Netwide Assembler) — [`LBYARCH_MP.vcxproj`](LBYARCH_MP/LBYARCH_MP.vcxproj) is preconfigured to invoke `"C:\Program Files (x86)\SASM\NASM\nasm.exe"`. If NASM is installed elsewhere or in `PATH`, update the Custom Build Tool command for `sdot_asm.asm` accordingly.
 
 ### Option 1: Build & Run via Visual Studio
-1. Open Visual Studio and create a new **Empty Project (C++)** targeting the **`x64`** platform.
-2. Add [`sdot.c`](sdot.c) and [`sdot_asm.asm`](sdot_asm.asm) to the project's **Source Files**.
-3. Configure [`sdot_asm.asm`](sdot_asm.asm) with a Custom Build Tool (Right-click `sdot_asm.asm` → **Properties** → **General** → **Item Type: Custom Build Tool**):
-   - **Command Line:** `nasm -f win64 "%(FullPath)" -o "$(IntDir)%(Filename).obj"`
+1. Open [`LBYARCH_MP.slnx`](LBYARCH_MP.slnx) in Visual Studio.
+2. *(If needed)* Verify the NASM path by right-clicking `sdot_asm.asm` → **Properties** → **Custom Build Tool** → **Command Line**:
+   - **Command Line:** `"C:\Program Files (x86)\SASM\NASM\nasm.exe" -f win64 "%(FullPath)" -o "$(IntDir)%(Filename).obj"`
    - **Outputs:** `$(IntDir)%(Filename).obj`
-4. Select the **`x64`** platform and either **`Debug`** or **`Release`** configuration from the toolbar.
-5. Build (`Ctrl+Shift+B`) and run (`Ctrl+F5`) to view the dot product results, correctness checks, and 20-run timing breakdown.
+3. Select the **`x64`** platform and either **`Debug`** or **`Release`** configuration from the toolbar.
+4. Build (`Ctrl+Shift+B`) and run (`Ctrl+F5`) to view the dot product results, correctness checks, and 20-run timing breakdown.
 
 ### Option 2: Build & Run via x64 Native Tools Command Prompt for VS
 ```bat
+cd LBYARCH_MP
+
 :: Assemble the x86-64 kernel
 nasm -f win64 sdot_asm.asm -o sdot_asm.obj
 
