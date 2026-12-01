@@ -3,7 +3,7 @@
 **Course:** LBYARCH  
 **Group Members:**
 - Jerry King H. Deveza
-- [Partner's Full Name]
+- Jianna Clarisse Moraga
 
 ---
 
