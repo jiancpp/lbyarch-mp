@@ -10,3 +10,7 @@
 !demo_run.mp4
 !results/
 !results/*
+!screenshots/
+!screenshots/**/
+!screenshots/**/*
+

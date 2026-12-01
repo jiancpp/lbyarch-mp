@@ -64,22 +64,45 @@ Once the combined vector footprint exceeds CPU L2/L3 cache capacity (particularl
 
 ## Correctness Check Screenshots
 
-### C Version Output
+Each program run executes and displays both the **C Version** and **x86-64 Version** side by side along with the automated correctness check (`PASSED`, `diff = 0.000000`).
 
-<!-- Replace the path below once the screenshot is added to the repository -->
-![C Version Correctness Check Output](screenshots/c_output.png)
+### Debug Mode (C & x86-64 Output)
 
-### x86-64 Assembly Version Output
+![Debug Mode Summary and Correctness Check](screenshots/Debug_Mode/image.png)
 
-<!-- Replace the path below once the screenshot is added to the repository -->
-![x86-64 Assembly Version Correctness Check Output](screenshots/asm_output.png)
+<details>
+<summary>Debug Mode — Per-Run Execution Time Breakdown (20 Runs)</summary>
+
+- **n = 2^20**
+  ![Debug Mode n=2^20 Breakdown](screenshots/Debug_Mode/image%281%29.png)
+- **n = 2^24**
+  ![Debug Mode n=2^24 Breakdown](screenshots/Debug_Mode/image%282%29.png)
+- **n = 2^28**
+  ![Debug Mode n=2^28 Breakdown](screenshots/Debug_Mode/image%283%29.png)
+
+</details>
+
+### Release Mode (C & x86-64 Output)
+
+![Release Mode Summary and Correctness Check](screenshots/Release_mode/image.png)
+
+<details>
+<summary>Release Mode — Per-Run Execution Time Breakdown (20 Runs)</summary>
+
+- **n = 2^20**
+  ![Release Mode n=2^20 Breakdown](screenshots/Release_mode/image%281%29.png)
+- **n = 2^24**
+  ![Release Mode n=2^24 Breakdown](screenshots/Release_mode/image%282%29.png)
+- **n = 2^28**
+  ![Release Mode n=2^28 Breakdown](screenshots/Release_mode/image%283%29.png)
+
+</details>
 
 ---
 
 ## Demo Video
 
-- **5–10 Minute Walkthrough Video:** [Insert Walkthrough Video Link Here](https://example.com/walkthrough-video-placeholder)
-- **Repository Run Recording:** [`demo_run.mp4`](demo_run.mp4)
+- **Demo Recording:** [`demo_run.mp4`](demo_run.mp4)
 
 ---
 
