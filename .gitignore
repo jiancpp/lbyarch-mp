@@ -1,16 +1,13 @@
-# Ignore everything
-*
+# Ignore Visual Studio build outputs
+x64/
+**/x64/
+[Dd]ebug/
+[Rr]elease/
 
-# Whitelist required files
-!.gitignore
-!README.md
-!sdot.c
-!sdot_asm.asm
-!results.txt
-!demo_run.mp4
-!results/
-!results/*
-!screenshots/
-!screenshots/**/
-!screenshots/**/*
-
+# Ignore Visual Studio cache and user-specific files
+.vs/
+*.user
+*.suo
+*.pdb
+*.obj
+*.exe
